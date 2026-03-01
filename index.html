@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>New Week · New Venture · The Gifted Press</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #faf7f2; /* soft paper */
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Comic Neue', 'Segoe UI', cursive, sans-serif;
+            padding: 1rem;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* hand-drawn doodle background elements */
+        .doodle-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .doodle {
+            position: absolute;
+            color: rgba(212, 175, 55, 0.15);
+            font-size: 3rem;
+            transform: rotate(var(--rot, 0deg));
+        }
+
+        .doodle-1 { top: 5%; left: 3%; --rot: -10deg; }
+        .doodle-2 { bottom: 8%; right: 2%; --rot: 15deg; font-size: 5rem; }
+        .doodle-3 { top: 20%; right: 8%; --rot: 25deg; }
+        .doodle-4 { bottom: 15%; left: 5%; --rot: -5deg; }
+        .doodle-5 { top: 50%; left: 2%; --rot: 45deg; }
+
+        .container {
+            position: relative;
+            z-index: 10;
+            max-width: 800px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(2px);
+            border: 3px dashed #D4AF37;
+            border-radius: 60px 60px 40px 40px;
+            padding: 2rem 2rem 3rem;
+            box-shadow: 15px 15px 0 rgba(0, 0, 0, 0.1), 0 10px 20px rgba(0,0,0,0.05);
+            text-align: center;
+        }
+
+        /* hand-drawn line effect */
+        .hand-line {
+            width: 80%;
+            height: 3px;
+            background: transparent;
+            border-bottom: 3px wavy #D4AF37;
+            margin: 1rem auto;
+            opacity: 0.6;
+        }
+
+        /* animated scenes */
+        .scene {
+            margin: 2.5rem 0;
+        }
+
+        .scene-item {
+            opacity: 0;
+            transform: scale(0.9) rotate(-1deg);
+            animation: popDraw 0.5s cubic-bezier(0.2, 0.8, 0.3, 1.2) forwards;
+            margin: 1.2rem 0;
+        }
+
+        .scene-1 { animation-delay: 0.3s; }
+        .scene-2 { animation-delay: 1.0s; }
+        .scene-3 { animation-delay: 1.7s; }
+        .scene-4 { animation-delay: 2.4s; }
+        .scene-5 { animation-delay: 3.3s; }
+
+        /* calendar doodle */
+        .calendar {
+            font-size: 5rem;
+            line-height: 1;
+            filter: drop-shadow(5px 5px 0 rgba(212, 175, 55, 0.3));
+            transform: rotate(-2deg);
+            display: inline-block;
+        }
+
+        .big-text {
+            font-size: clamp(2.5rem, 10vw, 5rem);
+            font-weight: 700;
+            font-family: 'Permanent Marker', 'Comic Neue', cursive;
+            color: black;
+            text-transform: uppercase;
+            letter-spacing: -0.02em;
+            line-height: 1.1;
+            text-shadow: 3px 3px 0 #D4AF37, 6px 6px 0 rgba(0,0,0,0.05);
+            transform: rotate(-1deg);
+            display: inline-block;
+        }
+
+        .big-text.gold {
+            color: #D4AF37;
+            text-shadow: 3px 3px 0 black, 6px 6px 0 rgba(0,0,0,0.1);
+        }
+
+        .medium-text {
+            font-size: clamp(1.8rem, 6vw, 3rem);
+            font-weight: 600;
+            font-family: 'Permanent Marker', cursive;
+            color: black;
+            transform: rotate(0.5deg);
+        }
+
+        .speech-bubble {
+            background: white;
+            border: 3px solid black;
+            border-radius: 40px 40px 40px 10px;
+            padding: 1.2rem 2rem;
+            display: inline-block;
+            box-shadow: 8px 8px 0 #D4AF37;
+            margin: 1rem 0;
+            transform: rotate(1deg);
+        }
+
+        .speech-bubble p {
+            font-size: clamp(1.2rem, 4vw, 2rem);
+            font-family: 'Comic Neue', cursive;
+            font-weight: 700;
+            color: black;
+        }
+
+        .pointing-hand {
+            font-size: 4rem;
+            transform: rotate(10deg) scaleX(-1);
+            display: inline-block;
+            animation: pointWiggle 1s infinite alternate;
+            filter: drop-shadow(4px 4px 0 #D4AF37);
+        }
+
+        @keyframes pointWiggle {
+            0% { transform: rotate(8deg) scaleX(-1); }
+            100% { transform: rotate(12deg) scaleX(-1); }
+        }
+
+        .logo-box {
+            background: black;
+            padding: 1rem 2.5rem;
+            border-radius: 100px;
+            display: inline-block;
+            box-shadow: 8px 8px 0 #D4AF37;
+            transform: rotate(-1deg);
+            margin: 1rem 0;
+        }
+
+        .logo-box h2 {
+            color: #D4AF37;
+            font-size: clamp(1.5rem, 5vw, 2.5rem);
+            font-family: 'Permanent Marker', cursive;
+            letter-spacing: 0.05em;
+        }
+
+        .enquire-btn {
+            background: #D4AF37;
+            border: 3px solid black;
+            border-radius: 60px;
+            padding: 1.2rem 2.5rem;
+            display: inline-block;
+            font-size: clamp(1.5rem, 5vw, 2.5rem);
+            font-weight: 800;
+            font-family: 'Permanent Marker', cursive;
+            color: black;
+            text-decoration: none;
+            box-shadow: 8px 8px 0 black;
+            transform: rotate(1deg);
+            transition: all 0.1s ease;
+            margin: 1.5rem 0 0.5rem;
+            animation: pulse 1.5s infinite;
+        }
+
+        .enquire-btn:hover {
+            transform: rotate(0deg) translate(4px, 4px);
+            box-shadow: 4px 4px 0 black;
+        }
+
+        @keyframes pulse {
+            0% { transform: rotate(1deg) scale(1); }
+            50% { transform: rotate(1deg) scale(1.02); }
+            100% { transform: rotate(1deg) scale(1); }
+        }
+
+        @keyframes popDraw {
+            0% {
+                opacity: 0;
+                transform: scale(0.5) rotate(-5deg);
+            }
+            70% {
+                transform: scale(1.05) rotate(1deg);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1) rotate(0deg);
+            }
+        }
+
+        .small-note {
+            color: #666;
+            font-size: 0.9rem;
+            margin-top: 2rem;
+            font-family: 'Comic Neue', cursive;
+            border-top: 2px dotted #D4AF37;
+            padding-top: 1rem;
+            opacity: 0;
+            animation: fadeLast 0.8s 4.0s forwards;
+        }
+
+        @keyframes fadeLast {
+            to { opacity: 1; }
+        }
+
+        .stars {
+            color: #D4AF37;
+            font-size: 2rem;
+            letter-spacing: 0.5rem;
+        }
+    </style>
+    <!-- hand-drawn style fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Permanent+Marker&family=Comic+Neue:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- background doodles -->
+    <div class="doodle-bg">
+        <div class="doodle doodle-1">✧</div>
+        <div class="doodle doodle-2">☾</div>
+        <div class="doodle doodle-3">⚡</div>
+        <div class="doodle doodle-4">✎</div>
+        <div class="doodle doodle-5">⬭</div>
+    </div>
+
+    <div class="container">
+        <!-- scene 1: Monday calendar -->
+        <div class="scene">
+            <div class="scene-item scene-1">
+                <span class="calendar">📅</span>
+                <div class="big-text">MONDAY.</div>
+            </div>
+        </div>
+
+        <!-- hand-drawn divider -->
+        <div class="hand-line"></div>
+
+        <!-- scene 2: new week -->
+        <div class="scene">
+            <div class="scene-item scene-2">
+                <span class="stars">✦ ✦ ✦</span>
+                <div class="medium-text">NEW WEEK.</div>
+            </div>
+        </div>
+
+        <!-- scene 3: new venture speech bubble -->
+        <div class="scene">
+            <div class="scene-item scene-3">
+                <div class="speech-bubble">
+                    <p>NEW VENTURE? ✨</p>
+                </div>
+                <div style="margin-top: 0.5rem;">
+                    <span class="pointing-hand">👉</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- scene 4: let us be your brand + logo -->
+        <div class="scene">
+            <div class="scene-item scene-4">
+                <div class="big-text gold" style="font-size: clamp(1.8rem, 6vw, 3rem);">LET US BE YOUR</div>
+                <div class="big-text" style="font-size: clamp(2rem, 7vw, 3.5rem); margin: 0.5rem 0;">BRAND.</div>
+                <div class="logo-box">
+                    <h2>✦ GIFTED PRESS ✦</h2>
+                </div>
+            </div>
+        </div>
+
+        <!-- scene 5: enquire now button -->
+        <div class="scene">
+            <div class="scene-item scene-5">
+                <a href="#" class="enquire-btn">ENQUIRE NOW →</a>
+                <div style="color: black; font-family: 'Comic Neue'; margin-top: 1rem; font-size: 1.2rem;">
+                    your venture deserves design
+                </div>
+            </div>
+        </div>
+
+        <!-- small footer (appears last) -->
+        <div class="small-note">
+            ✦ creative agency for brands that mean it ✦<br>
+            <span style="color: #D4AF37;">@thegiftedpress</span>
+        </div>
+    </div>
+
+    <script>
+        // optional: make links work later
+        // just a fun animation holder
+    </script>
+</body>
+</html>
